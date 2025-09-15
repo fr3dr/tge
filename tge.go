@@ -67,6 +67,7 @@ var (
 	KeyDown   = []rune{27, 66, 91}
 	KeyRight  = []rune{27, 67, 91}
 	KeyLeft   = []rune{27, 68, 91}
+	KeySpace  = []rune{' '}
 	KeyA      = []rune{'a'}
 	KeyB      = []rune{'b'}
 	KeyC      = []rune{'c'}
