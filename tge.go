@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"math"
 	"os"
 	"os/signal"
 	"syscall"
@@ -271,9 +272,59 @@ func (r *Renderer) DrawPixel(x int, y int, color int) {
 }
 
 func (r *Renderer) DrawPixelRect(x int, y int, width int, height int, color int) {
-	for i := range height {
-		for n := range width {
-			r.DrawPixel(x+n, y+i, color)
+	for j := range height {
+		for i := range width {
+			r.DrawPixel(x+i, y+j, color)
+		}
+	}
+}
+
+func (r *Renderer) DrawPixelRectOutline(x int, y int, width int, height int, color int) {
+	for j := range height {
+		r.DrawPixel(x, y+j, color)
+		r.DrawPixel(x+width-1, y+j, color)
+	}
+	for i := range width {
+		r.DrawPixel(x+i, y, color)
+		r.DrawPixel(x+i, y+height-1, color)
+	}
+}
+
+func (r *Renderer) DrawPixelLine(x1 int, y1 int, x2 int, y2 int, color int) {
+	xDist := x2 - x1
+	yDist := y2 - y1
+	if xDist == 0 && yDist == 0 {
+		r.DrawPixel(x1, y1, color)
+		return
+	}
+	if xDist > 0 {
+		xDist++
+	} else if xDist < 0 {
+		xDist--
+	}
+	if yDist > 0 {
+		yDist++
+	} else if yDist < 0 {
+		yDist--
+	}
+	distance := int(math.Max(math.Abs(float64(xDist)), math.Abs(float64(yDist))))
+
+	for i := range distance {
+		r.DrawPixel(x1+i*xDist/distance, y1+i*yDist/distance, color)
+	}
+}
+
+func (r *Renderer) DrawPixelCircle(x int, y int, radius int, color int) {
+	size := 1 + radius*2
+	for i := range size {
+		for j := range size {
+			xDist := i - radius
+			yDist := j - radius
+			distanceSquared := xDist*xDist + yDist*yDist
+			radiusSquared := radius*radius + radius
+			if distanceSquared < radiusSquared {
+				r.DrawPixel(x+i-radius, y+j-radius, color)
+			}
 		}
 	}
 }

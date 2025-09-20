@@ -13,13 +13,14 @@ func main() {
 
 	x := 10
 	y := 20
+	size := 20
 	i := 0
 	running := true
 	for running {
 		renderer.StartRender()
 		renderer.ClearBackground(tge.Default)
 		i++
-		
+
 		if renderer.IsKeyPressed(tge.KeyEscape) {
 			renderer.Close()
 			running = false
@@ -37,12 +38,20 @@ func main() {
 		if renderer.IsKeyPressed(tge.KeyF) || renderer.IsKeyPressed(tge.KeyRight) {
 			x += 1
 		}
+		if renderer.IsKeyPressed(tge.KeyR) {
+			size++
+		}
+		if renderer.IsKeyPressed(tge.KeyW) {
+			size--
+		}
 
-		renderer.DrawPixelRect(50, 0, 10, 10, tge.Red)
+		renderer.DrawPixelLine(80, 50, x, y, tge.BrightRed)
+		renderer.DrawPixelCircle(30, 50, size, tge.BrightYellow)
+
+		renderer.DrawPixelRectOutline(50, 0, 10, 10, tge.Red)
 		renderer.DrawPixel(0, 0, tge.Green)
 		renderer.DrawPixel(renderer.Width-1, 1, tge.Magenta)
 
-		renderer.DrawPixelRect(x, y, 4, 4, tge.BrightMagenta)
 		renderer.DrawPixelRect(i, 20, 8, 8, tge.BrightGreen)
 
 		renderer.DrawText("Hello!", 53, 18, tge.BrightBlue, tge.Default)
@@ -53,7 +62,7 @@ func main() {
 		renderer.DrawPixel(52, 44, tge.Yellow)
 		renderer.DrawPixel(51, 44, tge.Yellow)
 		renderer.DrawPixel(50, 44, tge.Yellow)
-		renderer.DrawPixel(49, 43,  tge.Yellow)
+		renderer.DrawPixel(49, 43, tge.Yellow)
 
 		renderer.DrawDebug()
 		renderer.EndRender()
